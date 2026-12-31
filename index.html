@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>DeParty-Games — One Phone, Five Friends</title>
+<title>DeParty-Games — One Phone, Six Friends</title>
 <style>
 /* ============================================================
    PARTY GAMES — visual system
@@ -174,7 +174,7 @@ footer{text-align:center;color:var(--mut);padding:40px 10px 6px;line-height:1.7;
 .hint{color:var(--mut-ink);line-height:1.55;margin:0;max-width:560px}
 .leader-note{color:var(--coral-dk)}
 .toggles{display:flex;gap:10px;flex-wrap:wrap}
-.players{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.players{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .player{background:var(--card);border:2px solid var(--ink);border-radius:12px;
  box-shadow:3px 3px 0 var(--ink);padding:16px 10px 14px;text-align:center;
  display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -192,12 +192,14 @@ footer{text-align:center;color:var(--mut);padding:40px 10px 6px;line-height:1.7;
 .pts{color:var(--mut-ink);font-size:var(--t12);font-weight:700;
  letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
 .player.leading .pts{color:var(--coral-dk)}
+@media(max-width:1080px){
+ .players{grid-template-columns:repeat(3,1fr)}
+}
 @media(max-width:760px){
- .players{grid-template-columns:1fr;gap:12px}
- .player{flex-direction:row;text-align:left;padding:12px 16px}
+ .players{grid-template-columns:repeat(2,1fr);gap:10px}
+ .player{padding:12px 8px 10px;gap:6px}
  .player-av{width:56px;height:56px}
- .player input[type=text]{flex:1;text-align:left}
- .score-wrap{text-align:right;min-width:60px}
+ .player input[type=text]{text-align:center;font-size:15px;padding:6px 2px}
  .score{font-size:28px}
 }
 
@@ -281,7 +283,7 @@ footer{text-align:center;color:var(--mut);padding:40px 10px 6px;line-height:1.7;
 .game-ico{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;flex:none;
  background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
 .game-ico svg{width:27px;height:27px;stroke-width:2}
-.mini-scores{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.mini-scores{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
 .mini{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;
  background:var(--bg2);border:2px solid color-mix(in srgb,var(--c) 62%,var(--cream));
  border-radius:10px;min-width:0}
@@ -329,11 +331,12 @@ footer{text-align:center;color:var(--mut);padding:40px 10px 6px;line-height:1.7;
  background:var(--card);border:2px solid var(--ink);border-radius:8px}
 .choice:hover{filter:brightness(1.04)}
 .choice:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
-.choices .choice:nth-child(5n+1){--block:#c2432b}
-.choices .choice:nth-child(5n+2){--block:#38618c}
-.choices .choice:nth-child(5n+3){--block:#e3b34e}
-.choices .choice:nth-child(5n+4){--block:#1f7a6d}
-.choices .choice:nth-child(5n+5){--block:#6558a8}
+.choices .choice:nth-child(6n+1){--block:#c2432b}
+.choices .choice:nth-child(6n+2){--block:#38618c}
+.choices .choice:nth-child(6n+3){--block:#e3b34e}
+.choices .choice:nth-child(6n+4){--block:#1f7a6d}
+.choices .choice:nth-child(6n+5){--block:#6558a8}
+.choices .choice:nth-child(6n+6){--block:#38618c}
 .choice.sel{outline:3px solid var(--ink);outline-offset:-7px}
 .choice.sel::after{content:"✓";margin-left:auto;font-size:24px;font-weight:800}
 .choice .dot{display:none}
@@ -366,7 +369,7 @@ label.lab{display:block;text-align:left;font-weight:700;margin:16px 0 7px}
 .zone.wide{grid-column:1/-1;min-height:104px}
 .zone.flash{background:var(--c);color:var(--cream)}
 .zone.flash .zs{color:var(--cream)}
-.cups{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+.cups{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}
 .cup{min-height:112px;border-radius:10px 10px 26px 26px;border:2px solid var(--ink);
  color:var(--ink);font-family:var(--display);font-weight:800;font-size:15px;
  padding:10px 2px;touch-action:manipulation;
@@ -438,8 +441,14 @@ canvas#draw{width:100%;height:340px;background:#fff;border:2px solid var(--ink);
  .cups{grid-template-columns:repeat(3,1fr)}
  .choices.two{grid-template-columns:1fr}
  .topbar .toggle{display:none}
- .feat-avatars span:last-child{font-size:15px}
- .mini{padding-top:8px}
+ .feat-avatars{flex-wrap:wrap;row-gap:8px}
+ .feat-avatars span:last-child{font-size:15px;margin-left:20px}
+ .feat-av{width:42px;height:42px}
+ .mini-scores{gap:5px}
+ .mini{padding:7px 2px 5px}
+ .mini-av{width:24px;height:24px}
+ .mini .mini-name{font-size:11px}
+ .mini .mini-score{font-size:17px}
 }
 
 /* ---------- clip dubbing (Dub Night style) ---------- */
@@ -619,11 +628,11 @@ input[type=number]:focus,select:focus{border-color:var(--coral);outline:none}
 <div class="wrap" id="app"></div>
 <script>
 "use strict";
-var COLORS=["#b53d26","#1a6e62","#8a5f0e","#6558a8","#2a7348"];
-var SYMS=["●","▲","■","◆","★"];
-var players=[1,2,3,4,5].map(function(i){return{name:"Player "+i,score:0,avatar:i-1}});
+var COLORS=["#b53d26","#1a6e62","#8a5f0e","#6558a8","#2a7348","#2f5d8a"];
+var SYMS=["●","▲","■","◆","★","♥"];
+var players=[1,2,3,4,5,6].map(function(i){return{name:"Player "+i,score:0,avatar:i-1}});
 var muted=false,vibrateOn=true,featuredSample=0;
-var timers=[],audioCtx=null,roundCounters={},scavengerDone={},predictions=[],fingerCounts=[0,0,0,0,0];
+var timers=[],audioCtx=null,roundCounters={},scavengerDone={},predictions=[],fingerCounts=[0,0,0,0,0,0];
 var app=document.getElementById("app");
 /* Generated mascot artwork (assets/avatar-*.webp, assets/hero.webp). */
 var AVATARS=[
@@ -631,11 +640,12 @@ var AVATARS=[
  {src:"assets/avatar-blob.webp",label:"One-eyed blob"},
  {src:"assets/avatar-bird.webp",label:"Party bird"},
  {src:"assets/avatar-cat.webp",label:"Moon cat"},
- {src:"assets/avatar-frog.webp",label:"Frog with a microphone"}];
-function avatarImg(style){var a=AVATARS[((style%5)+5)%5];
+ {src:"assets/avatar-frog.webp",label:"Frog with a microphone"},
+ {src:"assets/avatar-panda.webp",label:"Panda with sunglasses"}];
+function avatarImg(style){var a=AVATARS[((style%AVATARS.length)+AVATARS.length)%AVATARS.length];
  return '<img src="'+a.src+'" alt="" loading="lazy" decoding="async">'}
 function avatarHtml(i,cls){return '<span class="avatar '+(cls||"")+'" data-avatar-for="'+i+'" style="--c:'+COLORS[i]+'">'+avatarImg(players[i].avatar)+'</span>'}
-function cycleAvatar(i){players[i].avatar=(players[i].avatar+1)%5;
+function cycleAvatar(i){players[i].avatar=(players[i].avatar+1)%AVATARS.length;
  document.querySelectorAll('[data-avatar-for="'+i+'"]').forEach(function(el){el.innerHTML=avatarImg(players[i].avatar)});
  beep(560,.07);buzz(30)}
 var CATCOLORS={"Featured":"#cf3a20","Warm-ups":"#cf3a20","Quick-fire":"#cf3a20","Pass-the-phone":"#cf3a20","Whole group":"#cf3a20","Anytime":"#cf3a20"};
@@ -763,7 +773,7 @@ document.addEventListener("keydown",function(e){
  }
 });
 function gameShell(g,inner){
- stage('<div class="hud"><div class="topbar"><button class="btn ghost small" id="homeBtn">\u2190 Games</button><span class="game-ico" style="--cat:'+catColor(g)+'">'+gameIcon(g.id)+'</span><div class="title">'+esc(g.title)+'<small>'+esc(g.cat)+' \u00b7 '+g.time+'</small></div>'+soundBtnHtml()+'</div>'+miniScores()+'</div><div class="stage" id="stage" style="--accent:'+catColor(g)+'">'+inner+'</div><footer>Pass-and-play party games \u00b7 one phone, five friends</footer>');
+ stage('<div class="hud"><div class="topbar"><button class="btn ghost small" id="homeBtn">\u2190 Games</button><span class="game-ico" style="--cat:'+catColor(g)+'">'+gameIcon(g.id)+'</span><div class="title">'+esc(g.title)+'<small>'+esc(g.cat)+' \u00b7 '+g.time+'</small></div>'+soundBtnHtml()+'</div>'+miniScores()+'</div><div class="stage" id="stage" style="--accent:'+catColor(g)+'">'+inner+'</div><footer>Pass-and-play party games \u00b7 one phone, six friends</footer>');
  document.getElementById("homeBtn").onclick=goHome;
 }
 function setStage(html){var s=document.getElementById("stage");if(!s)return;s.innerHTML=html;window.scrollTo(0,0);
@@ -772,7 +782,7 @@ function setStage(html){var s=document.getElementById("stage");if(!s)return;s.in
  s.querySelectorAll(".choice").forEach(function(b){
   if(!b.getAttribute("style")||b.getAttribute("style").indexOf("--c:")<0)return;
   var idx=null;for(var k=0;k<b.attributes.length;k++){var a=b.attributes[k];
-   if(a.name.indexOf("data-")===0&&/^\d+$/.test(a.value)&&+a.value<5)idx=+a.value}
+   if(a.name.indexOf("data-")===0&&/^\d+$/.test(a.value)&&+a.value<6)idx=+a.value}
   if(idx===null)return;var dot=b.querySelector(".dot");
   if(dot)dot.outerHTML=avatarHtml(idx,"choice-av")});
  wireToggles()}
@@ -780,7 +790,7 @@ function howTo(g,extra){return '<div class="how"><b>How to play:</b> '+g.how+(ex
 function startBtn(label){return '<button class="btn pink" id="startBtn" style="width:100%;font-size:20px;min-height:64px">'+(label||"Start")+"</button>"}
 function resultScreen(title,body,againFn){
  clearTimers();beep(784,.2);later(function(){beep(1046,.25)},160);buzz(90);confetti();
- var order=[0,1,2,3,4].sort(function(a,b){return players[b].score-players[a].score});
+ var order=[0,1,2,3,4,5].sort(function(a,b){return players[b].score-players[a].score});
  var podium='<div class="podium">'+order.map(function(i,r){return '<div class="pod'+(r===0&&players[i].score>0?" first":"")+'">'+avatarHtml(i,"pod-av")+'<b>'+esc(name(i))+'</b><span>'+players[i].score+' pts</span></div>'}).join("")+'</div>';
  setStage('<div class="result-ico">'+iconSvg(ICONS.trophy)+'</div><h2>'+title+'</h2><div class="lead">'+body+'</div>'+podium+'<div class="row"><button class="btn pink" id="againBtn">Play again</button><button class="btn ghost" id="home2">\u2190 All games</button></div>');
  document.getElementById("againBtn").onclick=function(){clearTimers();againFn()};
@@ -825,11 +835,11 @@ function privacyReveal(i,contentHtml,btnLabel,onNext,sub){
   document.getElementById("pNext").onclick=onNext;
  };
 }
-function rotate(key){roundCounters[key]=(roundCounters[key]||0)+1;return (roundCounters[key]-1)%5}
+function rotate(key){roundCounters[key]=(roundCounters[key]||0)+1;return (roundCounters[key]-1)%6}
 /* ============ GAME 1: Reverse Charades ============ */
 var CHARADES=["Brushing a giant dog's teeth","A penguin trying to ride a bicycle","Eating spaghetti in zero gravity","A robot learning to dance","Trying to open an umbrella in a storm","A cat knocking things off a table","Fishing and catching a boot","A superhero stuck in an elevator","Making pancakes that keep flipping onto the ceiling","A mime trapped in a glass box","Walking a very stubborn donkey","A waiter carrying 20 plates","Playing tennis against a wall","A baby elephant taking a shower","Trying to fold a fitted sheet","A pirate searching for buried treasure","Blowing up a balloon that keeps escaping","A giraffe drinking from a tiny cup","Riding a rollercoaster with hiccups","A chef tasting something extremely sour","Catching snowflakes on your tongue","A kangaroo boxing champion","Washing a car with a toothbrush","A vampire afraid of garlic bread","Trying to sneeze quietly in a library","A dog chasing its own tail","Building a snowman that melts","A magician pulling a rabbit from a hat","Skateboarding on a banana peel","A bear trying to use chopsticks"];
 function gameCharades(g){
- var guesser=rotate("charades"),actors=[(guesser+1)%5,(guesser+2)%5],judges=[(guesser+3)%5,(guesser+4)%5];
+ var guesser=rotate("charades"),actors=[(guesser+1)%6,(guesser+2)%6,(guesser+3)%6],judges=[(guesser+4)%6,(guesser+5)%6];
  var prompt=pick(CHARADES);
  gameShell(g,'<div class="rolelist">'
  +'<div style="--c:'+COLORS[guesser]+'"> <b>Guesser:</b> '+esc(name(guesser))+" — look away first!</div>"
@@ -838,7 +848,7 @@ function gameCharades(g){
  +"</div>"+howTo(g)+startBtn("Actors, tap to see the secret prompt"));
  document.getElementById("startBtn").onclick=function(){
   privacyReveal(actors[0],'<p class="muted">Actors only! Act this out together — no talking, no pointing at objects:</p><div class="big">'+esc(prompt)+"</div>","Got it — start the 60s timer!",function(){
-   var t=timerWidget(60,function(){finish(false)}," "+esc(name(actors[0]))+" + "+esc(name(actors[1]))+" are acting…<br> "+esc(name(guesser))+" is guessing!");
+   var t=timerWidget(60,function(){finish(false)},actors.map(name).map(esc).join(" + ")+" are acting…<br> "+esc(name(guesser))+" is guessing!");
    var s=document.getElementById("stage");
    var d=document.createElement("div");d.className="row";d.style.marginTop="14px";
    d.innerHTML='<button class="btn teal" id="gotIt">✓ Guessed it!</button><button class="btn ghost" id="newPrompt">New prompt</button><button class="btn ghost" id="giveUp">Give up</button>';
@@ -872,25 +882,25 @@ var VOICE_STYLES=[
  {n:"Mission control",tip:"Calm, technical: “Copy that, over.”"},
  {n:"Nature documentary narrator",tip:"Hushed awe at ordinary behaviour."}];
 var DUB_SCENES=[
- {t:"The world's worst weather forecast",level:1,lines:["And tomorrow, the sky will… do weather.","As you can see, this cloud is shaped like regret.","Umbrellas are now legally boats.","Back to you in the studio — please send help.","It is raining sideways. Sideways!"]},
- {t:"A cooking show where everything goes wrong",level:1,lines:["Today we make a simple salad. Simple.","Why is the lettuce on fire?","Add a pinch of salt and a bucket of courage.","The oven has unionised.","Taste it. No, YOU taste it."]},
- {t:"Aliens landing and asking for directions",level:1,lines:["Take me to your nearest snack shop.","Our spaceship runs on compliments.","Is this planet always this… round?","We come in peace. And for parking.","Earthlings, your Wi-Fi is legendary."]},
- {t:"A sports final, last ten seconds",level:1,lines:["He shoots! He… checks his phone?!","The crowd is absolutely losing it!","What a save! What a snack break!","History is being made, probably!","And the trophy goes to… everyone!"]},
- {t:"A nature documentary about house cats",level:1,lines:["Here we see the cat, knocking the cup. Again.","The mighty hunter stalks the laser dot.","She sleeps 16 hours. A true athlete.","The box is empty. The cat is thrilled.","Observe: the rare 3 a.m. zoomies."]},
- {t:"Selling a completely useless gadget",level:2,lines:["But wait — there is MORE nothing!","It does nothing, beautifully!","Order now and get a second nothing free!","Scientists are baffled. And unemployed.","Call now! Operators are standing by, confused."]},
- {t:"Pirates arguing over the last biscuit",level:2,lines:["That biscuit has my name on it, arr!","Ye ate the map, ye scallywag!","Split it five ways, or walk the plank!","The parrot saw everything.","Mutiny? Over a biscuit? Absolutely."]},
- {t:"A robot learning human small talk",level:2,lines:["Nice weather. Processing… nice.","I too enjoy breathing. Beep.","Your haircut is… within parameters.","Let us discuss sports ball.","Error: feelings not found."]},
- {t:"A haunted house tour gone silly",level:2,lines:["And on your left, a ghost with Wi-Fi.","Please do not feed the poltergeist.","That creaking? Just the house dancing.","The portrait blinked. Moving on!","Exit through the gift shop, if you dare."]},
- {t:"Breaking news: a duck has entered the building",level:2,lines:["We go live to the scene of the duck.","The duck remains calm. We do not.","Negotiations are ongoing. Bread is involved.","Security has been… charmed.","This is a developing story. Quack."]},
- {t:"A talent show for household appliances",level:3,lines:["The toaster will now perform ballet.","Judges, the fridge has range!","That vacuum really sucks. In a good way.","The kettle is hitting those high notes!","And the winner is… the humble spoon!"]},
- {t:"Time travellers stuck in a queue",level:3,lines:["We travelled 500 years for THIS line?","In my century, queues are illegal.","Do not touch anything. Or anyone. Or snacks.","The future called. It says hurry up.","Paradox? I barely know her."]},
- {t:"A superhero team meeting about chores",level:3,lines:["Who left the cape in the washing machine?","Saving the world is fine, but dishes?","My superpower is not vacuuming.","The villain can wait. It is bin day.","Meeting adjourned. Someone fly for pizza."]},
- {t:"Grandma's cooking showdown",level:3,lines:["My soup has won wars, dear.","You call THAT seasoning?","Taste this and tell me you are not happy.","Recipe? I measure with my heart.","Sit. Eat. You look thin."]}];
+ {t:"The world's worst weather forecast",level:1,lines:["And tomorrow, the sky will… do weather.","As you can see, this cloud is shaped like regret.","Umbrellas are now legally boats.","Back to you in the studio — please send help.","It is raining sideways. Sideways!","And now the sun is apologising."]},
+ {t:"A cooking show where everything goes wrong",level:1,lines:["Today we make a simple salad. Simple.","Why is the lettuce on fire?","Add a pinch of salt and a bucket of courage.","The oven has unionised.","Taste it. No, YOU taste it.","Five stars. For bravery."]},
+ {t:"Aliens landing and asking for directions",level:1,lines:["Take me to your nearest snack shop.","Our spaceship runs on compliments.","Is this planet always this… round?","We come in peace. And for parking.","Earthlings, your Wi-Fi is legendary.","Also, we brought snacks. Cosmic snacks."]},
+ {t:"A sports final, last ten seconds",level:1,lines:["He shoots! He… checks his phone?!","The crowd is absolutely losing it!","What a save! What a snack break!","History is being made, probably!","And the trophy goes to… everyone!","The referee is crying happy tears!"]},
+ {t:"A nature documentary about house cats",level:1,lines:["Here we see the cat, knocking the cup. Again.","The mighty hunter stalks the laser dot.","She sleeps 16 hours. A true athlete.","The box is empty. The cat is thrilled.","Observe: the rare 3 a.m. zoomies.","She has seen the red dot. It haunts her."]},
+ {t:"Selling a completely useless gadget",level:2,lines:["But wait — there is MORE nothing!","It does nothing, beautifully!","Order now and get a second nothing free!","Scientists are baffled. And unemployed.","Call now! Operators are standing by, confused.","No refunds. No regrets. No function."]},
+ {t:"Pirates arguing over the last biscuit",level:2,lines:["That biscuit has my name on it, arr!","Ye ate the map, ye scallywag!","Split it six ways, or walk the plank!","The parrot saw everything.","Mutiny? Over a biscuit? Absolutely.","Fine. The parrot gets the biggest piece."]},
+ {t:"A robot learning human small talk",level:2,lines:["Nice weather. Processing… nice.","I too enjoy breathing. Beep.","Your haircut is… within parameters.","Let us discuss sports ball.","Error: feelings not found.","Rebooting friendship… complete."]},
+ {t:"A haunted house tour gone silly",level:2,lines:["And on your left, a ghost with Wi-Fi.","Please do not feed the poltergeist.","That creaking? Just the house dancing.","The portrait blinked. Moving on!","Exit through the gift shop, if you dare.","The gift shop is also haunted. Naturally."]},
+ {t:"Breaking news: a duck has entered the building",level:2,lines:["We go live to the scene of the duck.","The duck remains calm. We do not.","Negotiations are ongoing. Bread is involved.","Security has been… charmed.","This is a developing story. Quack.","The duck has declined to comment."]},
+ {t:"A talent show for household appliances",level:3,lines:["The toaster will now perform ballet.","Judges, the fridge has range!","That vacuum really sucks. In a good way.","The kettle is hitting those high notes!","And the winner is… the humble spoon!","The spoon accepts with a stirring speech."]},
+ {t:"Time travellers stuck in a queue",level:3,lines:["We travelled 500 years for THIS line?","In my century, queues are illegal.","Do not touch anything. Or anyone. Or snacks.","The future called. It says hurry up.","Paradox? I barely know her.","Someone just stepped on a butterfly. Oops."]},
+ {t:"A superhero team meeting about chores",level:3,lines:["Who left the cape in the washing machine?","Saving the world is fine, but dishes?","My superpower is not vacuuming.","The villain can wait. It is bin day.","Meeting adjourned. Someone fly for pizza.","And whoever ate my sandwich, we need to talk."]},
+ {t:"Grandma's cooking showdown",level:3,lines:["My soup has won wars, dear.","You call THAT seasoning?","Taste this and tell me you are not happy.","Recipe? I measure with my heart.","Sit. Eat. You look thin.","Seconds are mandatory in this house."]}];
 function gameDubPrompt(g){
  var round=(roundCounters.dubRound=(roundCounters.dubRound||0)+1);
  var maxLevel=round>=3?3:round>=2?2:1;
  var pool=DUB_SCENES.filter(function(s){return s.level<=maxLevel});
- var scene=pick(pool),order=shuffle([0,1,2,3,4]),styles=shuffle(VOICE_STYLES).slice(0,5);
+ var scene=pick(pool),order=shuffle([0,1,2,3,4,5]),styles=shuffle(VOICE_STYLES).slice(0,6);
  var cast=order.map(function(p,i){return{player:p,style:styles[i],line:scene.lines[i]}});
  gameShell(g,'<p class="muted">★ Featured game · Round '+round+(round>=2?" · silliness level "+maxLevel:"")+'</p>'
   +'<div class="big"> '+esc(scene.t)+'</div><div class="rolelist">'
@@ -922,21 +932,21 @@ function gameDubPrompt(g){
   s.appendChild(d);
  }
  function solo(k){
-  if(k>=5){vote();return}
+  if(k>=6){vote();return}
   var c=cast[k];
-  setStage('<p class="muted">Solo '+(k+1)+' of 5</p><h2 style="color:'+COLORS[c.player]+'">'+esc(name(c.player))+'</h2>'
+  setStage('<p class="muted">Solo '+(k+1)+' of 6</p><h2 style="color:'+COLORS[c.player]+'">'+esc(name(c.player))+'</h2>'
    +'<div class="big">'+esc(c.style.n)+'</div><p class="muted">'+esc(c.style.tip)+'</p>'
    +'<div class="big"> “'+esc(c.line)+'”</div>'
    +'<button class="btn pink" id="soloGo" style="width:100%"> 15 seconds — perform!</button>');
   document.getElementById("soloGo").onclick=function(){
    timerWidget(15,function(){
-    setStage('<h2>Bravo, '+esc(name(c.player))+'!</h2><button class="btn teal" id="soloNext" style="width:100%">'+(k<4?"Next performer →":"Time to vote ")+"</button>");
+    setStage('<h2>Bravo, '+esc(name(c.player))+'!</h2><button class="btn teal" id="soloNext" style="width:100%">'+(k<5?"Next performer →":"Time to vote ")+"</button>");
     document.getElementById("soloNext").onclick=function(){solo(k+1)};
    },esc(c.style.n)+'<br> “'+esc(c.line)+'”');
   };
  }
  function vote(){
-  privateVote({title:"Funniest / best voice mimic?",voters:[0,1,2,3,4],candidates:[0,1,2,3,4],allowSelf:false,onDone:function(tally){
+  privateVote({title:"Funniest / best voice mimic?",voters:[0,1,2,3,4,5],candidates:[0,1,2,3,4,5],allowSelf:false,onDone:function(tally){
    var w=winnersOf(tally);awardList(w,5);
    resultScreen("Best mimic: "+w.map(function(i){return esc(name(i))}).join(" & ")+" ",
     "Scene: <b>"+esc(scene.t)+"</b><br>"+tallyText(tally)+"<br>Winner(s) +5 points. Round "+(round+1)+" gets sillier…",
@@ -978,8 +988,33 @@ function clipCues(clip){
   all.push({t:c.t,end:c.end||c.t+3,line:c.line,role:r.name,roleIdx:ri})})});
  return all.sort(function(a,b){return a.t-b.t});
 }
+/* Every scene is cast for six: scenes written with five roles gain a
+   crowd / extra-SFX / narrator part (with timed cues) at cast time. */
+function paddedRoles(clip){
+ var dur=clip.duration||45;
+ function cueAt(frac,line){var t=Math.max(1,Math.min(dur-3,Math.round(dur*frac)));
+  return{t:t,end:Math.min(dur,t+2.5),line:line}}
+ var extras=[
+  {name:"Crowd & Reactions",kind:"Music & SFX",
+   desc:"Gasps, cheers, murmurs and dramatic reactions from off-screen.",
+   cues:[cueAt(.35,"[collective gasp]"),cueAt(.72,"[shocked murmuring, then cheering]")]},
+  {name:"Extra SFX & Music",kind:"Music & SFX",
+   desc:"Second sound designer: stings, footsteps, weather and scene punctuation.",
+   cues:[cueAt(.12,"[dramatic sting, footsteps approaching]"),cueAt(.85,"[music swells, final sting]")]},
+  {name:"Narrator",kind:"Narrator",
+   desc:"Movie-trailer voice. Opens and closes the scene.",
+   cues:[{t:0,end:2.5,line:"In a world where one phone decides everything…"},
+    cueAt(.9,"…and nothing would ever be the same.")]}];
+ var roles=clip.roles.slice(0,6).map(function(r){
+  return{name:r.name,kind:r.kind,desc:r.desc,cues:(r.cues||[]).slice()}});
+ for(var i=0;roles.length<6&&i<extras.length;i++){
+  var taken=roles.some(function(r){return r.name===extras[i].name});
+  if(!taken)roles.push(extras[i]);
+ }
+ return roles;
+}
 function clipMeta(clip){
- var bits=[clip.year,fmtDur(clip.duration),clip.roles.length+" roles"];
+ var bits=[clip.year,fmtDur(clip.duration),paddedRoles(clip).length+" roles"];
  if(clip.kind==="youtube")bits.push("streamed");
  else if(clip.objectUrl)bits.push("your clip");
  else bits.push("offline");
@@ -1229,7 +1264,7 @@ function dubPicker(g){
    return sceneCard(c,"data-yt",YT_SCENES.indexOf(c),cls)}).join("");
  }
  setStage('<p class="muted">Clip dubbing</p><h2>Pick a scene</h2>'
-  +'<p class="muted">Five roles in every scene — characters, music &amp; sound effects, and a narrator where the scene needs one. '
+  +'<p class="muted">Six roles in every scene — characters, music &amp; sound effects, crowd reactions and a narrator where the scene needs one, so all six of you perform. '
   +'Cue lines are prompts to perform, timed roughly to the scene: commit to the voice, not the lip-sync.</p>'
   +(famous.length?shelfHtml("Famous Scenes","Streamed from official channels · needs internet",ytCards(famous,"")):"")
   +(hk.length?shelfHtml("Hong Kong Scenes","Streamed · needs internet · Cantonese originals, English prompt lines",ytCards(hk,"hk")):"")
@@ -1292,7 +1327,9 @@ var OWN_ROLES=[
  {name:"Music & SFX",kind:"Music & SFX",desc:"Score, stings, footsteps, doors, weather — all of it, with your mouth.",
   prompt:"[score swells, footsteps, a door creaks]"},
  {name:"Crowd",kind:"Music & SFX",desc:"Gasps, cheers, murmurs and background chaos.",
-  prompt:"[collective gasp, then cheering]"}
+  prompt:"[collective gasp, then cheering]"},
+ {name:"Supporting star",kind:"Character",desc:"Third character. Dramatic entrances, wild reactions, steals one scene.",
+  prompt:"Wait — nobody told ME about this plan!"}
 ];
 function dubUploadSetup(g,file,url,fileDuration){
  var known=fileDuration>0;
@@ -1455,21 +1492,18 @@ function dubUploadSetup(g,file,url,fileDuration){
   pendingUpload=null; /* ownership passes to the dub state */
   dubCast(g,{kind:"file",id:"your-clip",title:title,film:title,year:"Your clip",
    duration:segLen,start:startAt,src:url,objectUrl:url,
-   blurb:"Your own scene, dubbed by the five of you.",
+   blurb:"Your own scene, dubbed by the six of you.",
    source:"Your device",roles:roles});
  };
 }
 function dubCast(g,clip){
  destroyActivePlayer();
- var roles=clip.roles.slice(0,5).map(function(r){
-  return{name:r.name,kind:r.kind,desc:r.desc,cues:(r.cues||[]).slice()}});
- while(roles.length<5)roles.push({name:"Crowd & SFX",kind:"Music & SFX",
-  desc:"Cheers, gasps and background chaos whenever the scene needs it.",cues:[]});
+ var roles=paddedRoles(clip);
  var castClip={kind:clip.kind,id:clip.id,title:clip.title,film:clip.film,
   year:clip.year,duration:clip.duration,start:clip.start||0,src:clip.src,
   poster:clip.poster,objectUrl:clip.objectUrl,youtubeId:clip.youtubeId,
   channel:clip.channel,blurb:clip.blurb,source:clip.source,roles:roles};
- var order=shuffle([0,1,2,3,4]);
+ var order=shuffle([0,1,2,3,4,5]);
  dubState={clip:castClip,roles:roles,
   cast:order.map(function(p,i){return{player:p,role:roles[i]}}),
   tracks:{},live:{},stream:null,sources:[],mode:"record"};
@@ -1754,8 +1788,8 @@ function dubPremiere(g){
 function dubVote(g){
  destroyActivePlayer();
  var clip=dubState.clip;
- privateVote({title:"Best performance in "+clip.title+"?",voters:[0,1,2,3,4],
-  candidates:[0,1,2,3,4],allowSelf:false,onDone:function(tally){
+ privateVote({title:"Best performance in "+clip.title+"?",voters:[0,1,2,3,4,5],
+  candidates:[0,1,2,3,4,5],allowSelf:false,onDone:function(tally){
    var w=winnersOf(tally);awardList(w,5);
    var castLine=dubState.cast.map(function(c){
     return esc(name(c.player))+" as "+esc(c.role.name)}).join(" · ");
@@ -1769,9 +1803,9 @@ function dubVote(g){
 function gameSymbol(g){
  gameShell(g,howTo(g)+'<div class="rolelist">'+players.map(function(p,i){return '<div style="--c:'+COLORS[i]+'"><span style="color:'+COLORS[i]+';font-size:22px">'+SYMS[i]+"</span> <b>"+esc(name(i))+"</b> — this symbol is yours</div>"}).join("")+"</div>"+startBtn("Start the rush!"));
  document.getElementById("startBtn").onclick=function(){
-  var scores=[0,0,0,0,0],flash=0,total=15,current=-1,locked=false,flashStart=0,lockedOut={};
+  var scores=[0,0,0,0,0,0],flash=0,total=18,current=-1,locked=false,flashStart=0,lockedOut={};
   setStage('<p class="muted">Phone in the middle! Tap YOUR zone only when YOUR symbol flashes.</p><div class="huge" id="flashSym">?</div><div class="muted" id="flashInfo">Get ready…</div><div class="zones" id="zones">'
-   +players.map(function(p,i){return '<button class="zone'+(i===4?" wide":"")+'" data-zone="'+i+'" style="--c:'+COLORS[i]+'"><span class="zs">'+SYMS[i]+"</span>"+esc(name(i))+' · <span data-rs="'+i+'">0</span></button>'}).join("")+"</div>");
+   +players.map(function(p,i){return '<button class="zone" data-zone="'+i+'" style="--c:'+COLORS[i]+'"><span class="zs">'+SYMS[i]+"</span>"+esc(name(i))+' · <span data-rs="'+i+'">0</span></button>'}).join("")+"</div>");
   document.querySelectorAll("[data-zone]").forEach(function(z){
    z.addEventListener("pointerdown",function(e){e.preventDefault();tap(+z.getAttribute("data-zone"),z)});
   });
@@ -1789,7 +1823,7 @@ function gameSymbol(g){
    current=-1;var sym=document.getElementById("flashSym"),info=document.getElementById("flashInfo");
    if(!sym)return;sym.textContent="…";sym.style.color="#fff";info.textContent="Flash "+flash+" of "+total+" — wait for it…";
    later(function(){
-    current=Math.floor(Math.random()*5);flashStart=Date.now();
+    current=Math.floor(Math.random()*6);flashStart=Date.now();
     var s2=document.getElementById("flashSym");if(!s2)return;
     s2.textContent=SYMS[current];s2.style.color=COLORS[current];beep(600+current*80,.1);
     later(function(){if(!locked&&current>=0){locked=true;toast("Too slow — nobody tapped "+SYMS[current]);later(nextFlash,250)}},1400);
@@ -1804,7 +1838,7 @@ function gameSymbol(g){
  };
 }
 /* ============ GAME 4: Cup Rush ============ */
-var CUPCOLORS=[{n:"RED",c:"#e05252"},{n:"BLUE",c:"#7aa7cc"},{n:"GREEN",c:"#7cc79a"},{n:"YELLOW",c:"#eec25e"},{n:"PURPLE",c:"#a79ce0"}];
+var CUPCOLORS=[{n:"RED",c:"#e05252"},{n:"BLUE",c:"#7aa7cc"},{n:"GREEN",c:"#7cc79a"},{n:"YELLOW",c:"#eec25e"},{n:"PURPLE",c:"#a79ce0"},{n:"ORANGE",c:"#e89a4c"}];
 function gameCup(g){
  var round=0;
  gameShell(g,howTo(g)+startBtn("Start round 1"));
@@ -1868,23 +1902,23 @@ function gameClap(g){
 /* ============ GAME 6: Impostor Word ============ */
 var IMPOSTOR=[["Beach","Swimming pool"],["Pizza","Burger"],["Guitar","Piano"],["Bicycle","Motorbike"],["Library","Bookshop"],["Coffee","Tea"],["Mountain","Volcano"],["Train","Bus"],["Cinema","Theatre"],["Garden","Park"],["Lighthouse","Castle"],["Snowman","Igloo"],["Bakery","Café"],["Tent","Cabin"],["Rocket","Aeroplane"],["Penguin","Polar bear"],["Telescope","Microscope"],["Waterfall","River"],["Market","Supermarket"],["Birthday cake","Wedding cake"]];
 function gameImpostor(g){
- var pair=pick(IMPOSTOR),impostor=Math.floor(Math.random()*5),order=shuffle([0,1,2,3,4]);
+ var pair=pick(IMPOSTOR),impostor=Math.floor(Math.random()*6),order=shuffle([0,1,2,3,4,5]);
  gameShell(g,howTo(g)+startBtn("Pass the phone around"));
  document.getElementById("startBtn").onclick=function(){reveal(0)};
  function reveal(k){
-  if(k>=5){clues();return}
+  if(k>=6){clues();return}
   var i=order[k],isImp=i===impostor;
   privacyReveal(i,'<p class="muted">'+(isImp?"You are the…":"Your secret word is:")+'</p><div class="big" style="color:'+(isImp?"#b3271a":"#14665a")+'">'+(isImp?"IMPOSTOR":esc(pair[0]))+'</div><p class="muted">'+(isImp?"Your clue word is <b>"+esc(pair[1])+"</b> — close, but not the same. Blend in!":"Give a one-word clue later. Don't make it too obvious!")+"</p>",
-   k<4?"Hide it — pass on":"Hide it — start clues",function(){reveal(k+1)});
+   k<5?"Hide it — pass on":"Hide it — start clues",function(){reveal(k+1)});
  }
  function clues(){
   setStage('<h2>One-word clues</h2><p class="muted">In this order, everyone says ONE word connected to their secret word:</p><div class="big">'+order.map(function(i){return esc(name(i))}).join(" → ")+'</div><button class="btn pink" id="discuss" style="width:100%">Start 90s discussion</button>');
   document.getElementById("discuss").onclick=function(){timerWidget(90,vote,"Who is the impostor? Discuss, accuse, defend!")};
  }
  function vote(){
-  privateVote({title:"Who is the impostor?",voters:[0,1,2,3,4],candidates:[0,1,2,3,4],allowSelf:false,onDone:function(tally){
+  privateVote({title:"Who is the impostor?",voters:[0,1,2,3,4,5],candidates:[0,1,2,3,4,5],allowSelf:false,onDone:function(tally){
    var w=winnersOf(tally),caught=w.length===1&&w[0]===impostor;
-   if(caught){awardList([0,1,2,3,4].filter(function(i){return i!==impostor}),2);
+   if(caught){awardList([0,1,2,3,4,5].filter(function(i){return i!==impostor}),2);
     resultScreen("Impostor caught! ","It was <b>"+esc(name(impostor))+"</b>. The word was <b>"+esc(pair[0])+"</b> (impostor had "+esc(pair[1])+").<br>"+tallyText(tally)+"<br>Everyone else +2.",function(){gameImpostor(g)})}
    else{award(impostor,5);
     resultScreen("The impostor escaped! ","It was <b>"+esc(name(impostor))+"</b> all along. The word was <b>"+esc(pair[0])+"</b> (impostor had "+esc(pair[1])+").<br>"+tallyText(tally)+"<br>"+esc(name(impostor))+" +5.",function(){gameImpostor(g)})}
@@ -1916,19 +1950,19 @@ function gameLikely(g){
 /* ============ GAME 8: Word Bomb ============ */
 var BOMB_CATS=["Animals","Foods","Things in a kitchen","Countries","Sports","Jobs","Things that are red","Musical instruments","Things at the beach","School subjects","Vehicles","Fruits","Things in space","Board games","Things you wear","Professions with uniforms","Things that fly","Drinks","Movies everyone knows","Things in a garden"];
 function gameBomb(g){
- var cat=pick(BOMB_CATS),letter=pick("ABCDEFGHLMNPRSTW".split("")),holder=Math.floor(Math.random()*5);
+ var cat=pick(BOMB_CATS),letter=pick("ABCDEFGHLMNPRSTW".split("")),holder=Math.floor(Math.random()*6);
  gameShell(g,howTo(g)+'<div class="big">'+esc(cat)+'<br>starting with “'+letter+'”</div><p class="lead">First holder: <b style="color:'+COLORS[holder]+'">'+esc(name(holder))+"</b></p>"+startBtn("Light the fuse!"));
  document.getElementById("startBtn").onclick=function(){
   var boomAt=Date.now()+(20000+Math.random()*25000),over=false;
   function draw(){
    setStage('<p class="muted">'+esc(cat)+' starting with “'+letter+'”</p><h2 style="color:'+COLORS[holder]+'">'+esc(name(holder))+'</h2><p class="muted">Say a word, then tap to pass!</p><button class="btn pink" id="passBtn" style="width:100%;min-height:110px;font-size:24px">✓ Said it — pass!</button>');
-   document.getElementById("passBtn").onclick=function(){if(over)return;holder=(holder+1)%5;beep(700,.07);draw()};
+   document.getElementById("passBtn").onclick=function(){if(over)return;holder=(holder+1)%6;beep(700,.07);draw()};
   }
   draw();
   (function tick(){
    if(over)return;var left=boomAt-Date.now();
    if(left<=0){over=true;beep(120,.6,"sawtooth");buzz(400);
-    var others=[0,1,2,3,4].filter(function(i){return i!==holder});awardList(others,1);
+    var others=[0,1,2,3,4,5].filter(function(i){return i!==holder});awardList(others,1);
     resultScreen("BOOM!","The bomb went off with <b>"+esc(name(holder))+"</b> holding it!<br>Everyone else +1 point.",function(){gameBomb(g)});return}
    beep(left<5000?1200:900,.05);later(tick,left<5000?280:left<12000?550:950);
   })();
@@ -1946,7 +1980,7 @@ function gameCategories(g){
   s.appendChild(d);
  };
  function score(){
-  var counts=[0,0,0,0,0];
+  var counts=[0,0,0,0,0,0];
   setStage('<h2>Score the round</h2><p class="muted">Go category by category. An answer counts only if nobody else said it. Tap + for each point earned.</p>'
    +players.map(function(p,i){return '<div class="stepper"><b style="color:'+COLORS[i]+'">'+esc(name(i))+'</b><button data-minus="'+i+'">−</button><span class="n" id="cnt'+i+'">0</span><button data-plus="'+i+'">+</button></div>'}).join("")
    +'<button class="btn teal" id="bank" style="width:100%;margin-top:14px">Bank points</button>');
@@ -1957,12 +1991,62 @@ function gameCategories(g){
  }
 }
 /* ============ GAME 10: Reaction Duel ============ */
+/* Six players: three opening duels, then the three winners play a
+   round-robin final (every pair duels once). Most final wins takes
+   the crown; a tie breaks on the fastest winning reaction. */
 function gameReaction(g){
- var order=shuffle([0,1,2,3,4]);
- var queue=[[order[0],order[1]],[order[2],order[3]]],bye=order[4],winners=[];
- gameShell(g,howTo(g)+'<div class="rolelist"><div style="--c:#e3b34e">Semi-final 1: <b>'+esc(name(order[0]))+" vs "+esc(name(order[1]))+'</b></div><div style="--c:#c2507a">Semi-final 2: <b>'+esc(name(order[2]))+" vs "+esc(name(order[3]))+'</b></div><div style="--c:#1f7a6d"><b>'+esc(name(bye))+"</b> gets a bye to the final</div></div>"+startBtn("Start semi-final 1"));
- document.getElementById("startBtn").onclick=function(){duel(queue[0],"Semi-final 1")};
- function duel(pair,label){
+ var order=shuffle([0,1,2,3,4,5]);
+ var opening=[[order[0],order[1]],[order[2],order[3]],[order[4],order[5]]];
+ var winners=[],finalPairs=[],finalIdx=0,finalWins={},bestMs={};
+ gameShell(g,howTo(g)+'<div class="rolelist">'
+  +opening.map(function(pair,i){
+    return '<div style="--c:'+COLORS[pair[0]]+'">Opening duel '+(i+1)+': <b>'
+     +esc(name(pair[0]))+" vs "+esc(name(pair[1]))+"</b></div>"}).join("")
+  +'<div style="--c:#e3b34e">The three winners meet in a <b>round-robin final</b> — every pair duels once.</div></div>'
+  +startBtn("Start opening duel 1"));
+ document.getElementById("startBtn").onclick=function(){openingDuel(0)};
+ function openingDuel(i){
+  duel(opening[i],"Opening duel "+(i+1)+" of 3",function(w,l,ms,falseStart){
+   winners.push(w);
+   between(w,l,ms,falseStart,i<2?"Opening duel "+(i+2)+" of 3":"The round-robin final",
+    function(){if(i<2)openingDuel(i+1);else startFinal()});
+  });
+ }
+ function startFinal(){
+  finalPairs=[[winners[0],winners[1]],[winners[0],winners[2]],[winners[1],winners[2]]];
+  winners.forEach(function(w){finalWins[w]=0;bestMs[w]=Infinity});
+  finalDuel(0);
+ }
+ function finalDuel(i){
+  duel(finalPairs[i],"Final round-robin — duel "+(i+1)+" of 3",function(w,l,ms,falseStart){
+   finalWins[w]++;
+   if(ms!==null&&ms<bestMs[w])bestMs[w]=ms;
+   if(i<2)between(w,l,ms,falseStart,"Final duel "+(i+2)+" of 3",function(){finalDuel(i+1)});
+   else crown(w,l,ms,falseStart);
+  });
+ }
+ function between(w,l,ms,falseStart,nextLabel,next){
+  setStage('<h2>'+esc(name(w))+" wins!</h2><p class=\"lead\">"
+   +(falseStart?esc(name(l))+" tapped too early — false start!"
+     :"Reaction time: <b>"+ms+" ms</b>")+"</p>"
+   +'<button class="btn pink" id="nextDuel" style="width:100%">Next: '+nextLabel+"</button>");
+  document.getElementById("nextDuel").onclick=next;
+ }
+ function crown(w,l,ms,falseStart){
+  var ranked=winners.slice().sort(function(a,b){
+   return finalWins[b]-finalWins[a]||bestMs[a]-bestMs[b]});
+  var champ=ranked[0],runner=ranked[1];
+  award(champ,5);award(runner,2);
+  var table=winners.map(function(x){
+   return esc(name(x))+": "+finalWins[x]+" final win"+(finalWins[x]===1?"":"s")
+    +(bestMs[x]===Infinity?"":" · best "+bestMs[x]+" ms")}).join("<br>");
+  resultScreen("Champion: "+esc(name(champ))+" ",
+   esc(name(w))+" took the last duel"
+   +(falseStart?" ("+esc(name(l))+" false-started).":" in "+ms+" ms.")
+   +"<br><br>"+table+"<br><br>"+esc(name(champ))+" +5 · runner-up "
+   +esc(name(runner))+" +2.",function(){gameReaction(g)});
+ }
+ function duel(pair,label,onWin){
   var state="wait",t0=0;
   setStage('<h2>'+label+'</h2><p class="muted">Phone between you. Tap YOUR half when it turns green. Early tap = you lose!</p>'
    +'<button class="zone" id="rz0" style="--c:'+COLORS[pair[0]]+';width:100%;min-height:150px"><span class="zs">'+SYMS[pair[0]]+"</span>"+esc(name(pair[0]))+"</button>"
@@ -1972,24 +2056,15 @@ function gameReaction(g){
   [0,1].forEach(function(k){
    document.getElementById("rz"+k).addEventListener("pointerdown",function(e){e.preventDefault();
     if(state==="done")return;
-    if(state==="wait"){state="done";win(pair[1-k],pair[k],null,true)}
-    else{state="done";win(pair[k],pair[1-k],Date.now()-t0,false)}
+    if(state==="wait"){state="done";onWin(pair[1-k],pair[k],null,true)}
+    else{state="done";onWin(pair[k],pair[1-k],Date.now()-t0,false)}
    });
   });
- }
- function win(w,l,ms,falseStart){
-  winners.push(w);beep(880,.25);
-  var nextLabel=winners.length===1?"Semi-final 2":winners.length===2?"The final ":null;
-  setStage('<h2>'+esc(name(w))+" wins!</h2><p class=\"lead\">"+(falseStart?esc(name(l))+" tapped too early — false start!":"Reaction time: <b>"+ms+" ms</b>")+"</p>"
-   +(nextLabel?'<button class="btn pink" id="nextDuel" style="width:100%">Next: '+nextLabel+"</button>":""));
-  if(winners.length===1)document.getElementById("nextDuel").onclick=function(){duel(queue[1],"Semi-final 2")};
-  else if(winners.length===2)document.getElementById("nextDuel").onclick=function(){duel([winners[0],bye],"Final — "+name(winners[0])+" vs "+name(bye)+" (semi winner vs bye)");winners=[winners[0]]};
-  else{award(w,5);award(l,2);resultScreen("Champion: "+esc(name(w))+" ",esc(name(w))+" +5 · runner-up "+esc(name(l))+" +2.",function(){gameReaction(g)})}
  }
 }
 /* ============ GAME 11: Tap Tug-of-War ============ */
 function gameTug(g){
- var order=shuffle([0,1,2,3,4]),teamA=[order[0],order[1]],teamB=[order[2],order[3],order[4]];
+ var order=shuffle([0,1,2,3,4,5]),teamA=[order[0],order[1],order[2]],teamB=[order[3],order[4],order[5]];
  gameShell(g,howTo(g)+'<div class="rolelist"><div style="--c:#c2507a"> <b>Team Pink:</b> '+teamA.map(name).map(esc).join(", ")+'</div><div style="--c:#38618c"> <b>Team Blue:</b> '+teamB.map(name).map(esc).join(", ")+"</div></div>"+startBtn("Start 15-second tug!"));
  document.getElementById("startBtn").onclick=function(){
   var a=0,b=0,over=false,left=15;
@@ -2003,7 +2078,7 @@ function gameTug(g){
   document.getElementById("tugB").addEventListener("pointerdown",function(e){e.preventDefault();if(!over){b++;draw()}});
   var iv=every(function(){left--;var t=document.getElementById("tugTime");if(t)t.textContent=Math.max(0,left);if(left<=3&&left>0)beep(660,.1);
    if(left<=0){clearInterval(iv);over=true;beep(880,.4);
-    if(a===b)resultScreen("Dead heat! ","Pink "+a+" taps · Blue "+b+" taps. Everyone +1 for the effort.",function(){gameTug(g)}),awardList([0,1,2,3,4],1);
+    if(a===b)resultScreen("Dead heat! ","Pink "+a+" taps · Blue "+b+" taps. Everyone +1 for the effort.",function(){gameTug(g)}),awardList([0,1,2,3,4,5],1);
     else{var winTeam=a>b?teamA:teamB,winName=a>b?"Team Pink":"Team Blue";awardList(winTeam,3);
      resultScreen(winName+" wins! ","Pink "+a+" taps · Blue "+b+" taps.<br>Winning team members +3 each.",function(){gameTug(g)})}
    }},1000);
@@ -2012,23 +2087,23 @@ function gameTug(g){
 /* ============ GAME 12: Counting Chaos ============ */
 var COUNT_RULES=["Skip every multiple of 3 (3, 6, 9…)","Say “buzz” instead of multiples of 5","Swap 7 and 11 — say 11 where 7 belongs and vice versa","Clap instead of saying even numbers","Whisper multiples of 4","Say the number backwards after 15 (…16, 51, 81…)","No number with the digit 2 — clap instead","Every multiple of 6 must be sung, not spoken"];
 function gameCounting(g){
- var rules=shuffle(COUNT_RULES).slice(0,2),count=0,speaker=Math.floor(Math.random()*5);
- gameShell(g,howTo(g)+'<div class="rolelist">'+rules.map(function(r){return '<div style="--c:#e3b34e"> '+esc(r)+"</div>"}).join("")+"</div>"+startBtn("Start counting to 21"));
+ var rules=shuffle(COUNT_RULES).slice(0,2),count=0,speaker=Math.floor(Math.random()*6);
+ gameShell(g,howTo(g)+'<div class="rolelist">'+rules.map(function(r){return '<div style="--c:#e3b34e"> '+esc(r)+"</div>"}).join("")+"</div>"+startBtn("Start counting to 24"));
  document.getElementById("startBtn").onclick=draw;
  function draw(){
   setStage('<p class="muted">Rules: '+rules.map(esc).join(" · ")+'</p><div class="huge">'+count+'</div><h2>Next: <span style="color:'+COLORS[speaker]+'">'+esc(name(speaker))+'</span></h2><p class="muted">Say the next number out loud (following the rules!), then tap.</p><div class="row"><button class="btn teal" id="okBtn">✓ Correct</button><button class="btn pink" id="oopsBtn">Mistake!</button></div>');
   document.getElementById("okBtn").onclick=function(){count++;beep(600+count*20,.07);
-   if(count>=21){awardList([0,1,2,3,4],3);resultScreen("You reached 21! ","Flawless chaos. Everyone +3 points.",function(){gameCounting(g)})}
-   else{speaker=(speaker+1)%5;draw()}};
+   if(count>=24){awardList([0,1,2,3,4,5],3);resultScreen("You reached 24! ","Flawless chaos. Everyone +3 points.",function(){gameCounting(g)})}
+   else{speaker=(speaker+1)%6;draw()}};
   document.getElementById("oopsBtn").onclick=function(){beep(180,.3);buzz(150);
    setStage('<h2>Mistake at '+count+'!</h2><p class="lead">Back to zero. Same rules, new starting speaker.</p><button class="btn pink" id="retry" style="width:100%">Try again</button>');
-   document.getElementById("retry").onclick=function(){count=0;speaker=Math.floor(Math.random()*5);draw()}};
+   document.getElementById("retry").onclick=function(){count=0;speaker=Math.floor(Math.random()*6);draw()}};
  }
 }
 /* ============ GAME 13: Mafia Lite ============ */
 function gameMafia(g){
- var roles=shuffle(["mafia","doctor","detective","villager","villager"]);
- var alive=[true,true,true,true,true],night=1;
+ var roles=shuffle(["mafia","doctor","detective","villager","villager","villager"]);
+ var alive=[true,true,true,true,true,true],night=1;
  var roleInfo={mafia:["MAFIA","Each night, secretly choose someone to eliminate. Blend in during the day!"],
   doctor:["DOCTOR","Each night, secretly choose someone to protect (you can protect yourself)."],
   detective:["DETECTIVE","Each night, secretly check one player — the app tells you if they are the mafia."],
@@ -2036,10 +2111,10 @@ function gameMafia(g){
  gameShell(g,howTo(g)+startBtn("Deal the secret roles"));
  document.getElementById("startBtn").onclick=function(){reveal(0)};
  function reveal(i){
-  if(i>=5){nightPhase();return}
+  if(i>=6){nightPhase();return}
   privacyReveal(i,'<div class="big">'+roleInfo[roles[i]][0]+'</div><p class="lead">'+roleInfo[roles[i]][1]+"</p>","Hide my role — pass on",function(){reveal(i+1)});
  }
- function aliveList(){return[0,1,2,3,4].filter(function(i){return alive[i]})}
+ function aliveList(){return[0,1,2,3,4,5].filter(function(i){return alive[i]})}
  function checkWin(){
   var mafiaAlive=aliveList().some(function(i){return roles[i]==="mafia"});
   if(!mafiaAlive)return"village";
@@ -2047,10 +2122,10 @@ function gameMafia(g){
   return null;
  }
  function endGame(winner){
-  var winners=[0,1,2,3,4].filter(function(i){return winner==="mafia"?roles[i]==="mafia":roles[i]!=="mafia"});
+  var winners=[0,1,2,3,4,5].filter(function(i){return winner==="mafia"?roles[i]==="mafia":roles[i]!=="mafia"});
   awardList(winners,5);
   resultScreen(winner==="mafia"?"The mafia wins!":"The village wins!",
-   "Roles were:<br>"+[0,1,2,3,4].map(function(i){return esc(name(i))+": "+roleInfo[roles[i]][0]}).join("<br>")+"<br><br>Winning side +5 each.",function(){gameMafia(g)});
+   "Roles were:<br>"+[0,1,2,3,4,5].map(function(i){return esc(name(i))+": "+roleInfo[roles[i]][0]}).join("<br>")+"<br><br>Winning side +5 each.",function(){gameMafia(g)});
  }
  function nightPhase(){
   var actors=aliveList(),k=0,target=-1,save=-1;
@@ -2075,7 +2150,7 @@ function gameMafia(g){
     document.querySelectorAll("[data-act]").forEach(function(o){o.classList.remove("sel")});b.classList.add("sel");
     if(roles[i]==="mafia")target=x;
     if(roles[i]==="doctor")save=x;
-    if(roles[i]==="detective"){var r=document.getElementById("detResult");r.textContent=roles[x]==="mafia"?" "+name(x)+"IS the mafia!":"✓ "+name(x)+" is not the mafia.";r.style.color=roles[x]==="mafia"?"#c93b3b":"#0f766e"}
+    if(roles[i]==="detective"){var r=document.getElementById("detResult");r.textContent=roles[x]==="mafia"?" "+name(x)+" IS the mafia!":"✓ "+name(x)+" is not the mafia.";r.style.color=roles[x]==="mafia"?"#c93b3b":"#0f766e"}
     beep(520,.08);
    }});
   }
@@ -2107,24 +2182,24 @@ function gameMafia(g){
 /* ============ GAME 14: Location Spy ============ */
 var LOCATIONS=[["Beach","Lifeguard","Surfer","Ice-cream seller","Tourist","Crab (very committed)"],["Space station","Astronaut","Engineer","Alien visitor","Robot","Mission control voice"],["Bakery","Baker","Customer","Delivery rider","Cake decorator","Health inspector"],["Library","Librarian","Student","Novelist","Whispering child","Book thief (gentle)"],["Farm","Farmer","Vet","Scarecrow","Tractor driver","Egg collector"],["Cinema","Projectionist","Movie critic","Popcorn seller","Latecomer","Superfan"],["Hospital","Doctor","Nurse","Patient","Visitor","Ambulance driver"],["School","Teacher","Student","Principal","Janitor","Exchange student"],["Airport","Pilot","Passenger","Security officer","Duty-free shopper","Lost tourist"],["Circus","Ringmaster","Acrobat","Clown","Juggler","Trapeze artist"],["Pirate ship","Captain","Cook","Lookout","Parrot","Treasure hunter"],["Ski lodge","Instructor","Beginner","Hot-chocolate seller","Rescue team","Snowman builder"]];
 function gameSpy(g){
- var loc=pick(LOCATIONS),spy=Math.floor(Math.random()*5),order=shuffle([0,1,2,3,4]);
+ var loc=pick(LOCATIONS),spy=Math.floor(Math.random()*6),order=shuffle([0,1,2,3,4,5]),roleIdx=0;
  gameShell(g,howTo(g)+startBtn("Pass the phone around"));
  document.getElementById("startBtn").onclick=function(){reveal(0)};
  function reveal(k){
-  if(k>=5){questions();return}
+  if(k>=6){questions();return}
   var i=order[k],isSpy=i===spy;
   privacyReveal(i,isSpy?'<div class="big" style="color:#c93b3b">You are the SPY</div><p class="lead">You don\'t know the location. Listen carefully and blend in!</p>'
-:'<p class="muted">Location:</p><div class="big" style="color:#0f766e">'+esc(loc[0])+'</div><p class="lead">Your role: <b>'+esc(loc[1+ (i%5)])+"</b></p>",
-   k<4?"Hide it — pass on":"Hide it — start questions",function(){reveal(k+1)});
+:'<p class="muted">Location:</p><div class="big" style="color:#0f766e">'+esc(loc[0])+'</div><p class="lead">Your role: <b>'+esc(loc[1+(roleIdx++%5)])+"</b></p>",
+   k<5?"Hide it — pass on":"Hide it — start questions",function(){reveal(k+1)});
  }
  function questions(){
   setStage('<h2>Question time</h2><p class="muted">Take turns asking each other questions about the location. Vague answers are suspicious… but too specific helps the spy!</p><button class="btn pink" id="qStart" style="width:100%">Start 4-minute timer</button>');
   document.getElementById("qStart").onclick=function(){timerWidget(240,vote,"Ask, answer, suspect!")};
  }
  function vote(){
-  privateVote({title:"Who is the spy?",voters:[0,1,2,3,4],candidates:[0,1,2,3,4],allowSelf:false,onDone:function(tally){
+  privateVote({title:"Who is the spy?",voters:[0,1,2,3,4,5],candidates:[0,1,2,3,4,5],allowSelf:false,onDone:function(tally){
    var w=winnersOf(tally),caught=w.length===1&&w[0]===spy;
-   if(caught){awardList([0,1,2,3,4].filter(function(i){return i!==spy}),2);
+   if(caught){awardList([0,1,2,3,4,5].filter(function(i){return i!==spy}),2);
     resultScreen("Spy caught! ","It was <b>"+esc(name(spy))+"</b>. The location was <b>"+esc(loc[0])+"</b>.<br>"+tallyText(tally)+"<br>Everyone else +2.",function(){gameSpy(g)})}
    else{award(spy,5);
     resultScreen("The spy escaped! ","It was <b>"+esc(name(spy))+"</b>. The location was <b>"+esc(loc[0])+"</b>.<br>"+tallyText(tally)+"<br>"+esc(name(spy))+" +5.",function(){gameSpy(g)})}
@@ -2157,7 +2232,7 @@ function gameDraw(g){
  }
  function whoGuessed(){
   setStage('<h2>Who guessed it?</h2><p class="muted">The prompt was <b>'+esc(prompt)+"</b></p><div class=\"choices\">"
-   +[0,1,2,3,4].filter(function(i){return i!==drawer}).map(function(i){return '<button class="choice" data-g="'+i+'" style="--c:'+COLORS[i]+'"><span class="dot"></span>'+esc(name(i))+"</button>"}).join("")+"</div>");
+   +[0,1,2,3,4,5].filter(function(i){return i!==drawer}).map(function(i){return '<button class="choice" data-g="'+i+'" style="--c:'+COLORS[i]+'"><span class="dot"></span>'+esc(name(i))+"</button>"}).join("")+"</div>");
   document.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-g");award(i,3);award(drawer,3);
    resultScreen("Nailed it! ","<b>"+esc(prompt)+"</b><br>"+esc(name(i))+" +3 · artist "+esc(name(drawer))+" +3.",function(){gameDraw(g)})}});
  }
@@ -2196,7 +2271,7 @@ function gameTruths(g){
    +sts.map(function(s,i){return '<div style="--c:#e3b34e"><b>'+(i+1)+'.</b> '+esc(s)+"</div>"}).join("")
    +'</div><button class="btn pink" id="voteBtn" style="width:100%">Everyone vote: which is the lie?</button>');
   document.getElementById("voteBtn").onclick=function(){
-   var voters=[0,1,2,3,4].filter(function(i){return i!==speaker}),idx=0,tally=[0,0,0],correct=[];
+   var voters=[0,1,2,3,4,5].filter(function(i){return i!==speaker}),idx=0,tally=[0,0,0],correct=[];
    (function next(){
     if(idx>=voters.length){reveal();return}
     var v=voters[idx];
@@ -2216,7 +2291,7 @@ function gameTruths(g){
 }
 /* ============ GAME 18: Don't Stand Together ============ */
 function gameStand(g){
- var alive=[0,1,2,3,4];
+ var alive=[0,1,2,3,4,5];
  gameShell(g,howTo(g)+'<p class="lead">Everyone start sitting down. The app calls commands — obey fast!</p>'+startBtn("Start calling commands"));
  document.getElementById("startBtn").onclick=command;
  function command(){
@@ -2267,7 +2342,7 @@ function gameLineup(g){
  document.getElementById("startBtn").onclick=function(){
   timerWidget(60,function(){
    setStage('<h2>Time! Check the line</h2><p class="muted">Criterion: '+esc(crit)+'<br>Now you may talk. Did you nail the order?</p><div class="row"><button class="btn teal" id="nailed">Nailed it!</button><button class="btn pink" id="chaos">Total chaos</button></div>');
-   document.getElementById("nailed").onclick=function(){awardList([0,1,2,3,4],2);resultScreen("Perfect line! ","Silent teamwork. Everyone +2.",function(){gameLineup(g)})};
+   document.getElementById("nailed").onclick=function(){awardList([0,1,2,3,4,5],2);resultScreen("Perfect line! ","Silent teamwork. Everyone +2.",function(){gameLineup(g)})};
    document.getElementById("chaos").onclick=function(){resultScreen("Beautiful chaos ","No points, but great miming. Try another criterion!",function(){gameLineup(g)})};
   },"No talking! Gestures, pointing and charades only.<br><b>"+esc(crit)+"</b>");
  };
@@ -2295,12 +2370,12 @@ function gameSell(g){
 var STORY_OPEN=["The lighthouse keeper opened the door and found a penguin holding a map…","Nobody expected the vending machine to start talking, but one night it whispered…","The train stopped in the middle of nowhere, and the conductor announced…","When the old clock struck thirteen, everyone in the village…","The cat had been planning this escape for months. Tonight was the night…"];
 var STORY_TWISTS=["Suddenly, everything smelled like popcorn.","A tiny door appeared where there was only wall before.","Someone's phone rang — with a song from 100 years ago.","It started raining rubber ducks.","A voice announced: “Plot twist in 3… 2… 1…”","The floor turned into a trampoline for exactly ten seconds."];
 function gameStory(g){
- var story=[pick(STORY_OPEN)],turn=0,order=shuffle([0,1,2,3,4]);
+ var story=[pick(STORY_OPEN)],turn=0,order=shuffle([0,1,2,3,4,5]);
  gameShell(g,howTo(g)+'<div class="big" style="font-size:clamp(22px,5vw,32px)"> '+esc(story[0])+'</div>'+startBtn("Start the chain"));
  document.getElementById("startBtn").onclick=nextTurn;
  function nextTurn(){
-  if(turn>=5){vote();return}
-  var i=order[turn],twist=turn===2?pick(STORY_TWISTS):null;
+  if(turn>=6){vote();return}
+  var i=order[turn],twist=turn===3?pick(STORY_TWISTS):null;
   setStage('<p class="muted">Story so far:</p><div class="how">'+story.map(esc).join(" ")+'</div>'
    +(twist?'<div class="big" style="color:#9a6a14">Twist: '+esc(twist)+"</div>":"")
    +'<h2><span style="color:'+COLORS[i]+'">'+esc(name(i))+'</span>, add ONE sentence</h2><p class="muted">Say it out loud, then type a short version (or skip typing).</p>'
@@ -2315,7 +2390,7 @@ function gameStory(g){
  function vote(){
   setStage('<h2>The finished story</h2><div class="how">'+story.map(esc).join(" ")+'</div><button class="btn pink" id="voteStory" style="width:100%">Vote: best storyteller</button>');
   document.getElementById("voteStory").onclick=function(){
-   privateVote({title:"Who told the best part of the story?",voters:[0,1,2,3,4],candidates:[0,1,2,3,4],allowSelf:false,onDone:function(tally){
+   privateVote({title:"Who told the best part of the story?",voters:[0,1,2,3,4,5],candidates:[0,1,2,3,4,5],allowSelf:false,onDone:function(tally){
     var w=winnersOf(tally);awardList(w,4);
     resultScreen("Best storyteller: "+w.map(function(i){return esc(name(i))}).join(" & ")+" ",tallyText(tally)+"<br>Winner(s) +4.",function(){gameStory(g)});
    }});
@@ -2325,22 +2400,22 @@ function gameStory(g){
 /* ============ GAME 23: Silly Debate ============ */
 var MOTIONS=["Cereal is a soup","Hot dogs are sandwiches","A straw has two holes","Pineapple belongs on pizza","Cats would be better drivers than dogs","Breakfast food is best late at night","Socks with sandals are fashionable","The moon is following you personally","Water is wet","A hot dog is a taco","Toilet paper should hang under, not over","Cereal first, then milk — always","Naps should be a school subject","Rubber ducks make great lifeguards","Every song is better with a kazoo solo"];
 function gameDebate(g){
- var motion=pick(MOTIONS),order=shuffle([0,1,2,3,4]);
- var teamA=[order[0],order[1]],teamB=[order[2],order[3]],judge=order[4];
+ var motion=pick(MOTIONS),order=shuffle([0,1,2,3,4,5]);
+ var teamA=[order[0],order[1]],teamB=[order[2],order[3]],judges=[order[4],order[5]];
  gameShell(g,howTo(g)+'<div class="big"> “'+esc(motion)+'”</div><div class="rolelist">'
   +'<div style="--c:#1f7a6d">✓ <b>FOR:</b> '+teamA.map(name).map(esc).join(", ")+'</div>'
   +'<div style="--c:#c2507a">✕ <b>AGAINST:</b> '+teamB.map(name).map(esc).join(", ")+'</div>'
-  +'<div style="--c:#e3b34e"> <b>Judge:</b> '+esc(name(judge))+"</div></div>"+startBtn("FOR team — 45 seconds"));
+  +'<div style="--c:#e3b34e"> <b>Judges:</b> '+judges.map(name).map(esc).join(", ")+"</div></div>"+startBtn("FOR team — 45 seconds"));
  document.getElementById("startBtn").onclick=function(){
   timerWidget(45,function(){
    setStage('<h2>✕ AGAINST team, your turn</h2><p class="muted">Motion: “'+esc(motion)+'”</p><button class="btn pink" id="againstBtn" style="width:100%">Start 45 seconds</button>');
    document.getElementById("againstBtn").onclick=function(){
     timerWidget(45,function(){
-     setStage('<h2>Judge '+esc(name(judge))+', decide!</h2><p class="muted">Motion: “'+esc(motion)+'”<br>Who argued it better?</p><div class="choices two">'
+     setStage('<h2>Judges '+judges.map(name).map(esc).join(" & ")+', decide together!</h2><p class="muted">Motion: “'+esc(motion)+'”<br>Who argued it better?</p><div class="choices two">'
       +'<button class="choice" id="winA">✓ FOR team<br>'+teamA.map(name).map(esc).join(", ")+'</button>'
       +'<button class="choice" id="winB">✕ AGAINST team<br>'+teamB.map(name).map(esc).join(", ")+"</button></div>");
-     document.getElementById("winA").onclick=function(){awardList(teamA,3);resultScreen("FOR team wins! ✓","“"+esc(motion)+"” — the judge has spoken. Winners +3 each.",function(){gameDebate(g)})};
-     document.getElementById("winB").onclick=function(){awardList(teamB,3);resultScreen("AGAINST team wins! ✕","“"+esc(motion)+"” — the judge has spoken. Winners +3 each.",function(){gameDebate(g)})};
+     document.getElementById("winA").onclick=function(){awardList(teamA,3);resultScreen("FOR team wins! ✓","“"+esc(motion)+"” — the judges have spoken. Winners +3 each.",function(){gameDebate(g)})};
+     document.getElementById("winB").onclick=function(){awardList(teamB,3);resultScreen("AGAINST team wins! ✕","“"+esc(motion)+"” — the judges have spoken. Winners +3 each.",function(){gameDebate(g)})};
     },"✕ "+teamB.map(name).map(esc).join(" + ")+" argue AGAINST: “"+esc(motion)+"”");
    };
   },"✓ "+teamA.map(name).map(esc).join(" + ")+" argue FOR: “"+esc(motion)+"”");
@@ -2377,16 +2452,16 @@ function gameScavenger(g){
 /* ============ GAME 25: Future Predictions ============ */
 function gamePredictions(g){
  gameShell(g,howTo(g)+'<div id="predArea"></div>');
- if(predictions.length===5){showAll();focusPrimary(document.getElementById("stage"),true);return}
+ if(predictions.length===6){showAll();focusPrimary(document.getElementById("stage"),true);return}
  enter(0);focusPrimary(document.getElementById("stage"),true);
  function enter(k){
   var el=document.getElementById("predArea");if(!el)return;
-  if(k>=5){showAll();return}
+  if(k>=6){showAll();return}
   el.innerHTML='<h2><span style="color:'+COLORS[k]+'">'+esc(name(k))+'</span>, your prediction</h2>'
    +'<label class="lab">A fun prediction for the months ahead</label><input type="text" id="predIn" placeholder="e.g. One of us will learn to juggle" autocomplete="off">'
    +'<label class="lab">One small goal for yourself</label><input type="text" id="goalIn" placeholder="e.g. Cook one new dish a month" autocomplete="off">'
    +'<button class="btn pink" id="predNext" style="width:100%;margin-top:16px">Save & pass the phone →</button>'
-   +'<p class="muted">'+(k+1)+" of 5</p>";
+   +'<p class="muted">'+(k+1)+" of 6</p>";
   document.getElementById("predNext").onclick=function(){
    predictions[k]={who:k,pred:document.getElementById("predIn").value.trim()||"(mysterious silence)",goal:document.getElementById("goalIn").value.trim()||"(secret goal)"};
    award(k,1);enter(k+1);
@@ -2411,7 +2486,7 @@ function gameRather(g){
  function wyr(){
   var q=pick(WYR),idx=0,votes=[0,0],who=[[],[]];
   (function next(){
-   if(idx>=5){
+   if(idx>=6){
     var minority=votes[0]===votes[1]?[]:(votes[0]<votes[1]?who[0]:who[1]);
     awardList(minority,2);
     setStage('<h2>Results</h2><div class="big">'+esc(q[0])+"<br>"+votes[0]+" votes</div><div class=\"big\">— vs —</div><div class=\"big\">"+esc(q[1])+"<br>"+votes[1]+" votes</div>"
@@ -2436,8 +2511,8 @@ function gameRather(g){
   document.querySelectorAll("[data-has]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-has");selected[i]=!selected[i];b.classList.toggle("sel",!!selected[i])}});
   document.getElementById("nhieNext").onclick=function(){
    Object.keys(selected).forEach(function(k){if(selected[k]){fingerCounts[+k]++;award(+k,1)}});
-   var out=[0,1,2,3,4].filter(function(i){return fingerCounts[i]>=5});
-   if(out.length){resultScreen("All fingers down! ",out.map(name).map(esc).join(", ")+" reached 5 — most adventurous friend(s) tonight. Finger counts reset.",function(){fingerCounts=[0,0,0,0,0];gameRather(g)});return}
+   var out=[0,1,2,3,4,5].filter(function(i){return fingerCounts[i]>=5});
+   if(out.length){resultScreen("All fingers down! ",out.map(name).map(esc).join(", ")+" reached 5 — most adventurous friend(s) tonight. Finger counts reset.",function(){fingerCounts=[0,0,0,0,0,0];gameRather(g)});return}
    nhie();
   };
  }
@@ -2445,7 +2520,7 @@ function gameRather(g){
 /* ============ GAME 27: Friendship Quiz ============ */
 var QUIZ_Q=[["Pick a weekend plan:",["Beach day ","Mountain hike "]],["Pick a snack:",["Sweet ","Savoury "]],["Pick a superpower:",["Flying ","Teleporting "]],["Pick a pet:",["Dog ","Cat "]],["Pick a season:",["Summer ","Winter "]],["Pick a drink:",["Coffee ","Tea "]],["Pick a holiday:",["City adventure ","Nature escape "]],["Pick a movie night:",["Comedy ","Thriller "]],["Pick a morning:",["Early bird ","Night owl "]],["Pick a talent:",["Singing ","Dancing "]],["Pick a home:",["Cosy cabin ","Sky-high apartment "]],["Pick a game night:",["Board games ","Video games "]]];
 function gameQuiz(g){
- var a=rotate("quiz"),b=(a+1)%5,q=pick(QUIZ_Q);
+ var a=rotate("quiz"),b=(a+1)%6,q=pick(QUIZ_Q);
  gameShell(g,howTo(g)+'<p class="lead">This round: <b style="color:'+COLORS[a]+'">'+esc(name(a))+'</b> guesses what <b style="color:'+COLORS[b]+'">'+esc(name(b))+'</b> would choose.</p>'+startBtn("Start the round"));
  document.getElementById("startBtn").onclick=function(){
   privacyReveal(b,'<h2>'+esc(q[0])+'</h2><p class="muted">Answer honestly — '+esc(name(a))+" will try to guess!</p><div class=\"choices\">"
@@ -2470,29 +2545,29 @@ function gameQuiz(g){
 }
 /* ============ Registry & home ============ */
 var GAMES=[
- {id:"dub",title:"Voice Mimic Theatre",cat:"Featured",time:"5 min",energy:"Featured",desc:"Dub a famous scene, a Hong Kong classic, an offline public-domain clip — or your own video. Get cast, record over the muted scene, watch the premiere together.",how:"Clip dubbing: pick a famous or Hong Kong scene (streamed muted from official channels, needs internet), an offline classic, or upload your own clip (it stays on this phone). Everyone is cast — characters, music & sound effects, narrator — watch it muted, record your lines one at a time, then watch the premiere with every voice mixed in and vote. Cue lines are prompts, not exact lip-sync. No microphone? Perform live instead. Winner +5.",fn:gameDub},
- {id:"charades",title:"Reverse Charades",cat:"Warm-ups",time:"2 min",energy:"Lively",desc:"Two actors, one guesser, two judges. Act fast, guess faster.",how:"The guesser looks away while the two actors see a secret prompt. Actors act it out together (no talking) and the guesser has 60 seconds. Guessed = guesser +3, actors +2 each. Roles rotate every round.",fn:gameCharades},
+ {id:"dub",title:"Voice Mimic Theatre",cat:"Featured",time:"5 min",energy:"Featured",desc:"Dub a famous scene, a Hong Kong classic, an offline public-domain clip — or your own video. Get cast, record over the muted scene, watch the premiere together.",how:"Clip dubbing: pick a famous or Hong Kong scene (streamed muted from official channels, needs internet), an offline classic, or upload your own clip (it stays on this phone). All six of you are cast — characters, music & sound effects, crowd, narrator — watch it muted, record your lines one at a time, then watch the premiere with every voice mixed in and vote. Cue lines are prompts, not exact lip-sync. No microphone? Perform live instead. Winner +5.",fn:gameDub},
+ {id:"charades",title:"Reverse Charades",cat:"Warm-ups",time:"2 min",energy:"Lively",desc:"Three actors, one guesser, two judges. Act fast, guess faster.",how:"The guesser looks away while the three actors see a secret prompt. Actors act it out together (no talking) and the guesser has 60 seconds. Guessed = guesser +3, actors +2 each. Roles rotate every round.",fn:gameCharades},
  {id:"likely",title:"Most Likely To",cat:"Warm-ups",time:"1 min",energy:"Silly",desc:"Count of three — everyone points at the friend who fits best.",how:"Read the prompt, count to three, and everyone points at one person. Whoever gets the most fingers earns +2. Pure friendly chaos.",fn:gameLikely},
  {id:"rebus",title:"Rebus Phrase Guess",cat:"Warm-ups",time:"1 min",energy:"Quick",desc:"Word-picture clues for films, songs and phrases. First to shout wins.",how:"Read the clue words, picture them together, and shout the phrase, film or song. Reveal the answer, then tap who got it first for +3.",fn:gameRebus},
  {id:"freeze",title:"Freeze Statues",cat:"Warm-ups",time:"2 min",energy:"Lively",desc:"Dance while the music plays, freeze into a pose when it stops.",how:"Move and dance while the app plays music. When it stops, freeze in the pose shown. Funniest statue earns +3.",fn:gameFreeze},
  {id:"lineup",title:"Silent Line-Up",cat:"Warm-ups",time:"2 min",energy:"Silly",desc:"Line up in order by a secret criterion — without saying a word.",how:"The app gives a criterion (like birthday month). In 60 seconds, arrange yourselves in order using only gestures. Nail it and everyone gets +2.",fn:gameLineup},
- {id:"symbol",title:"Symbol Rush",cat:"Quick-fire",time:"2 min",energy:"Lively",desc:"Phone in the middle. Tap your zone only when your symbol flashes.",how:"Each player owns a symbol and a big tap zone. Symbols flash in the centre — tap your zone fast when yours appears (+2, or +3 if super fast). False taps cost −1. 15 flashes per round. Multi-touch friendly; if your screen struggles, take turns holding a finger near your zone.",fn:gameSymbol},
+ {id:"symbol",title:"Symbol Rush",cat:"Quick-fire",time:"2 min",energy:"Lively",desc:"Phone in the middle. Tap your zone only when your symbol flashes.",how:"Each player owns a symbol and a big tap zone. Symbols flash in the centre — tap your zone fast when yours appears (+2, or +3 if super fast). False taps cost −1. 18 flashes per round. Multi-touch friendly; if your screen struggles, take turns holding a finger near your zone.",fn:gameSymbol},
  {id:"cup",title:"Cup Rush",cat:"Quick-fire",time:"1 min",energy:"Quick",desc:"A colour word in the wrong ink. Tap the right cup first!",how:"A colour word appears in a mismatched ink colour. The app tells you whether to match the WORD or the INK. First correct cup tap wins the round (+3) — reaction time is shown. Wrong cups lock.",fn:gameCup},
  {id:"clap",title:"Clap on Beat",cat:"Quick-fire",time:"2 min",energy:"Rhythm",desc:"Listen to the beat, then tap along. It keeps getting faster.",how:"Listen to 8 beats, then tap the pad on every beat of the next 8. Hit 7+ for +5. Level up for a faster tempo, or pass to the next player.",fn:gameClap},
  {id:"bomb",title:"Word Bomb",cat:"Quick-fire",time:"2 min",energy:"Lively",desc:"Say a word, pass the phone. Don't be holding it when it explodes.",how:"A category and starting letter appear. Say a matching word out loud, tap to pass. The fuse is random (20–45s) and ticks faster near the end. Whoever holds it at BOOM loses; everyone else +1.",fn:gameBomb},
  {id:"categories",title:"Categories Race",cat:"Quick-fire",time:"3 min",energy:"Quick",desc:"One letter, five categories, 60 seconds. Unique answers score.",how:"Everyone races to find answers for 5 categories, all starting with the same letter. Shout them, scribble them, or type them in. Afterwards, an answer scores only if nobody else said it.",fn:gameCategories},
- {id:"reaction",title:"Reaction Duel",cat:"Quick-fire",time:"3 min",energy:"Lively",desc:"Five-player tournament. Tap your half when it turns green.",how:"Two players face off across the phone. Wait for green, then tap your half first. Tap early and you lose the duel. Semi-finals, a final, champion +5.",fn:gameReaction},
- {id:"tug",title:"Tap Tug-of-War",cat:"Quick-fire",time:"1 min",energy:"Lively",desc:"2 vs 3 team tapping race. Pull the marker to your side.",how:"Two teams share two giant tap zones. In 15 seconds, tap your zone as fast as you can — every tap pulls the marker. Winning team members +3 each.",fn:gameTug},
- {id:"counting",title:"Counting Chaos",cat:"Quick-fire",time:"3 min",energy:"Silly",desc:"Count to 21 together — with ridiculous rules. Mistake = restart.",how:"Take turns saying the next number, following the app's two chaos rules (skip multiples, clap instead, and so on). Tap Correct after each number. A mistake resets to zero. Reach 21 and everyone gets +3.",fn:gameCounting},
- {id:"impostor",title:"Impostor Word",cat:"Pass-the-phone",time:"5 min",energy:"Sneaky",desc:"Everyone gets the same secret word — except one impostor.",how:"Pass the phone: four players see the secret word, the impostor sees a similar-but-different one. Everyone gives a one-word clue, discusses, then votes in secret. Catch the impostor: everyone else +2. Escape: impostor +5.",fn:gameImpostor},
+ {id:"reaction",title:"Reaction Duel",cat:"Quick-fire",time:"3 min",energy:"Lively",desc:"Six-player tournament. Tap your half when it turns green.",how:"Three opening duels, then the three winners play a round-robin final — every pair duels once. Tap your half first when it turns green; tap early and you lose. Most final wins takes the crown (+5), runner-up +2.",fn:gameReaction},
+ {id:"tug",title:"Tap Tug-of-War",cat:"Quick-fire",time:"1 min",energy:"Lively",desc:"3 vs 3 team tapping race. Pull the marker to your side.",how:"Two teams share two giant tap zones. In 15 seconds, tap your zone as fast as you can — every tap pulls the marker. Winning team members +3 each.",fn:gameTug},
+ {id:"counting",title:"Counting Chaos",cat:"Quick-fire",time:"3 min",energy:"Silly",desc:"Count to 24 together — with ridiculous rules. Mistake = restart.",how:"Take turns saying the next number, following the app's two chaos rules (skip multiples, clap instead, and so on). Tap Correct after each number. A mistake resets to zero. Reach 24 and everyone gets +3.",fn:gameCounting},
+ {id:"impostor",title:"Impostor Word",cat:"Pass-the-phone",time:"5 min",energy:"Sneaky",desc:"Everyone gets the same secret word — except one impostor.",how:"Pass the phone: five players see the secret word, the impostor sees a similar-but-different one. Everyone gives a one-word clue, discusses, then votes in secret. Catch the impostor: everyone else +2. Escape: impostor +5.",fn:gameImpostor},
  {id:"spy",title:"Location Spy",cat:"Pass-the-phone",time:"6 min",energy:"Sneaky",desc:"Everyone knows the location and their role — except the spy.",how:"Pass the phone to learn the location and your role; the spy learns nothing. Ask each other questions for 4 minutes without giving it away, then vote. Catch the spy: everyone else +2. Escape: spy +5.",fn:gameSpy},
- {id:"mafia",title:"Mafia Lite",cat:"Pass-the-phone",time:"15 min",energy:"Big game",desc:"One mafia, one doctor, one detective, two villagers. The full night-and-day game, moderated by the app.",how:"Secret roles are dealt by passing the phone. Each night everyone takes a private turn (mafia eliminates, doctor protects, detective investigates). Each day, discuss and vote someone out. Village wins by voting out the mafia; mafia wins by surviving to the final two. Winning side +5.",fn:gameMafia},
+ {id:"mafia",title:"Mafia Lite",cat:"Pass-the-phone",time:"15 min",energy:"Big game",desc:"One mafia, one doctor, one detective, three villagers. The full night-and-day game, moderated by the app.",how:"Secret roles are dealt by passing the phone. Each night everyone takes a private turn (mafia eliminates, doctor protects, detective investigates). Each day, discuss and vote someone out. Village wins by voting out the mafia; mafia wins by surviving to the final two. Winning side +5.",fn:gameMafia},
  {id:"draw",title:"Draw & Guess",cat:"Pass-the-phone",time:"2 min",energy:"Silly",desc:"One artist, one secret prompt, 60 seconds on the phone canvas.",how:"The artist secretly sees a prompt and draws it on the phone (no words or letters). Everyone else shouts guesses. Guessed in time: guesser +3, artist +3. Artist rotates.",fn:gameDraw},
  {id:"truths",title:"Two Truths and a Lie",cat:"Pass-the-phone",time:"4 min",energy:"Sneaky",desc:"Two true statements, one lie. Can your friends spot it?",how:"The storyteller types three statements and secretly marks the lie, then reads them aloud. Everyone votes in secret. Spotting the lie earns +2; the storyteller earns +1 per friend fooled.",fn:gameTruths},
  {id:"stand",title:"Don't Stand Together",cat:"Whole group",time:"4 min",energy:"Lively",desc:"The app calls stand/sit commands. Break the rule and you're out.",how:"Everyone starts sitting. Obey the app's commands fast — named players stand, everyone sits, swap, hands up! If someone breaks a rule, or two people end up standing when only one should, eliminate them. Last one in earns +5.",fn:gameStand},
  {id:"sell",title:"Sell It!",cat:"Whole group",time:"2 min",energy:"Silly",desc:"30 seconds to sell a useless object like your life depends on it.",how:"The salesperson gets a ridiculous object and 30 seconds to pitch it. The group rates the pitch 1–5 stars, and the seller earns that many points.",fn:gameSell},
- {id:"story",title:"Story Chain",cat:"Whole group",time:"6 min",energy:"Chill",desc:"One opening line, five storytellers, one mid-story twist.",how:"The app gives an opening line. Each player adds exactly one sentence (a twist card appears mid-story). At the end, vote for the best storyteller (+4).",fn:gameStory},
- {id:"debate",title:"Silly Debate",cat:"Whole group",time:"4 min",energy:"Silly",desc:"2 vs 2 argue an absurd motion. One judge decides.",how:"Two argue FOR the motion (45s), two argue AGAINST (45s), one friend judges. Winning team members +3 each. Logic optional, confidence mandatory.",fn:gameDebate},
+ {id:"story",title:"Story Chain",cat:"Whole group",time:"6 min",energy:"Chill",desc:"One opening line, six storytellers, one mid-story twist.",how:"The app gives an opening line. Each player adds exactly one sentence (a twist card appears mid-story). At the end, vote for the best storyteller (+4).",fn:gameStory},
+ {id:"debate",title:"Silly Debate",cat:"Whole group",time:"4 min",energy:"Silly",desc:"2 vs 2 argue an absurd motion. Two judges decide.",how:"Two argue FOR the motion (45s), two argue AGAINST (45s), and the other two friends judge together. Winning team members +3 each. Logic optional, confidence mandatory.",fn:gameDebate},
  {id:"quiz",title:"Friendship Quiz",cat:"Whole group",time:"2 min",energy:"Chill",desc:"Guess what your friend would choose. Match = points for both.",how:"One player secretly answers a fun either/or question; a partner tries to guess their answer. Match and both earn +3. Pairs rotate, questions stay general so everyone can play.",fn:gameQuiz},
  {id:"rather",title:"Would You Rather + Never Have I Ever",cat:"Anytime",time:"3 min",energy:"Chill",desc:"Secret either/or votes and friendly finger-count confessions.",how:"Would You Rather: vote in secret — the brave minority earns +2. Never Have I Ever: tap everyone who has done it; they put a finger down and earn +1. All statements are friends-safe.",fn:gameRather},
  {id:"scavenger",title:"Photo Scavenger Hunt",cat:"Anytime",time:"Anytime",energy:"Chill",desc:"16 photo quests to tick off whenever you spot them during the party.",how:"Keep this open during the party. When someone finds and photographs a quest item, tap it and credit the finder (+2). Safe, simple quests — something red, a reflection, your group shadow…",fn:gameScavenger},
@@ -2576,15 +2651,15 @@ function renderHome(){
  var gameNum=0;
  stage(
   '<header class="masthead"><span class="micro">Pass-and-play <b>party games</b></span>'
-  +'<span class="micro">'+GAMES.length+' games · 5 players · 1 phone</span></header>'
+  +'<span class="micro">'+GAMES.length+' games · 6 players · 1 phone</span></header>'
   +'<div class="intro-grid"><div class="hero-copy">'
-  +'<h1>Five friends.<br>One phone.<br><span class="accent">Zero props.</span></h1>'
-  +'<p class="sub">'+GAMES.length+' games built for a group of five: voice acting, bluffing, reflex duels and whole-group silliness. Pass the phone, keep score, settle who rules the night.</p>'
-  +'<div class="meta-row"><span><b>'+GAMES.length+'</b>games</span><span><b>5</b>players</span><span><b>1</b>phone</span></div>'
+  +'<h1>Six friends.<br>One phone.<br><span class="accent">Zero props.</span></h1>'
+  +'<p class="sub">'+GAMES.length+' games built for a group of six: voice acting, bluffing, reflex duels and whole-group silliness. Pass the phone, keep score, settle who rules the night.</p>'
+  +'<div class="meta-row"><span><b>'+GAMES.length+'</b>games</span><span><b>6</b>players</span><span><b>1</b>phone</span></div>'
   +'<div class="row hero-actions"><button class="btn pink" id="randomBtn">Random game</button><a class="btn ghost" href="#library">Browse games</a></div>'
   +'</div>'
   +'<article class="featured" id="featuredCard">'
-  +'<div class="poster-media"><video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero.webp" src="assets/hero-loop.mp4" aria-label="Five mascot friends playing party games around a glowing tablet"></video></div>'
+  +'<div class="poster-media"><video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero.webp" src="assets/hero-loop.mp4" aria-label="Mascot friends playing party games around a glowing tablet"></video></div>'
   +'<div class="poster-body"><div class="feat-top"><span class="feat-ico">'+gameIcon("dub")+'</span><span class="feat-tag">Featured game</span></div>'
   +'<h2>'+esc(dub.title)+'</h2><p>'+esc(dub.desc)+'</p>'
   +'<div class="sample-card" id="sampleCard" title="Swipe for another voice">'+sampleHtml()+'</div>'
@@ -2639,7 +2714,7 @@ function renderHome(){
      +'</div></section>';
   }).join("")
   +directoryHtml()
-  +'<footer>Pass-and-play party games<br>One phone · five friends · pass it around</footer>');
+  +'<footer>Pass-and-play party games<br>One phone · six friends · pass it around</footer>');
 
  document.querySelectorAll("[data-name]").forEach(function(inp){
   inp.addEventListener("input",function(){players[+inp.getAttribute("data-name")].name=inp.value;emitHud([])});
@@ -2651,7 +2726,7 @@ function renderHome(){
  document.getElementById("featuredBtn").onclick=function(){openGame("dub")};
  document.getElementById("randomBtn").onclick=function(){openGame(pick(GAMES).id)};
  document.getElementById("resetBtn").onclick=function(){
-  players.forEach(function(p){p.score=0});fingerCounts=[0,0,0,0,0];toast("Scores reset \u2014 fresh night!");renderHome();
+  players.forEach(function(p){p.score=0});fingerCounts=[0,0,0,0,0,0];toast("Scores reset \u2014 fresh night!");renderHome();
  };
  function nextSample(dir){featuredSample=(featuredSample+dir+VOICE_STYLES.length)%VOICE_STYLES.length;
   var el=document.getElementById("sampleCard");if(!el)return;
