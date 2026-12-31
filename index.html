@@ -1964,19 +1964,28 @@ function gameClap(g){
  }
 }
 /* ============ GAME 6: Impostor Word ============ */
-var IMPOSTOR=[["Beach","Swimming pool"],["Pizza","Burger"],["Guitar","Piano"],["Bicycle","Motorbike"],["Library","Bookshop"],["Coffee","Tea"],["Mountain","Volcano"],["Train","Bus"],["Cinema","Theatre"],["Garden","Park"],["Lighthouse","Castle"],["Snowman","Igloo"],["Bakery","Café"],["Tent","Cabin"],["Rocket","Aeroplane"],["Penguin","Polar bear"],["Telescope","Microscope"],["Waterfall","River"],["Market","Supermarket"],["Birthday cake","Wedding cake"]];
+/* Pairs share a broad category, but clues should noticeably diverge —
+   different setting, use or associations — so generic clues don't blend in. */
+var IMPOSTOR=[
+ /* places */["Beach","Ski slope"],["Library","Stadium"],["Farm","Zoo"],["Castle","Lighthouse"],["Museum","Airport"],["Desert","Rainforest"],["Bakery","Gym"],["School","Hospital"],["Cinema","Swimming pool"],["Igloo","Treehouse"],["Harbour","Observatory"],["Playground","Office"],
+ /* jobs */["Dentist","Hairdresser"],["Firefighter","Chef"],["Teacher","Pilot"],["Farmer","Lifeguard"],["Detective","Magician"],["Astronaut","Deep-sea diver"],["Baker","Mechanic"],["Librarian","Referee"],["Zookeeper","Mail carrier"],["Doctor","Plumber"],
+ /* food */["Sushi","Burger"],["Ice cream","Soup"],["Watermelon","Cheese"],["Dim sum","Pasta"],["Hotpot","Sandwich"],["Popcorn","Pickles"],["Chocolate","Lemon"],["Noodles","Tacos"],["Pancakes","Salad"],["Birthday cake","Spaghetti"],["Cereal","Barbecue"],["Mango sticky rice","Fried chicken"],
+ /* objects */["Telescope","Microscope"],["Umbrella","Sunglasses"],["Piano","Drum kit"],["Camera","Calculator"],["Fridge","Oven"],["Sofa","Bathtub"],["Clock","Compass"],["Kite","Anchor"],["Scissors","Spoon"],["Hammer","Paintbrush"],["Snowboard","Surfboard"],["Newspaper","Game console"],
+ /* activities */["Swimming","Skiing"],["Fishing","Gardening"],["Camping","Board game night"],["Karaoke","Chess"],["Marathon","Yoga"],["Rock climbing","Bowling"],["Dancing","Painting"],["Surfing","Ice skating"],["Picnic","Snowball fight"],["Hide-and-seek","Tug of war"],
+ /* seasons & events */["Winter holiday","Summer camp"],["Christmas","Halloween"],["Birthday party","Exam day"],["Wedding","Funeral"],["Sunrise","Midnight"],["Thunderstorm","Heatwave"],["Snowman","Sandcastle"],["Rainbow","Solar eclipse"],["Autumn leaves","Cherry blossom"],["New Year countdown","School graduation"],
+ /* animals & transport */["Penguin","Kangaroo"],["Elephant","Butterfly"],["Shark","Eagle"],["Submarine","Aeroplane"],["Train","Hot-air balloon"],["Bicycle","Helicopter"],["Rocket","Sailing boat"],["Horse","Dolphin"],["Owl","Rooster"],["Polar bear","Camel"]];
 function gameImpostor(g){
- var pair=pick(IMPOSTOR),impostor=Math.floor(Math.random()*playerCount),order=shuffle(idxs());
+ var base=pick(IMPOSTOR),pair=Math.random()<.5?base:[base[1],base[0]],impostor=Math.floor(Math.random()*playerCount),order=shuffle(idxs());
  gameShell(g,howTo(g)+startBtn("Pass the phone around"));
  document.getElementById("startBtn").onclick=function(){reveal(0)};
  function reveal(k){
   if(k>=playerCount){clues();return}
   var i=order[k],isImp=i===impostor;
-  privacyReveal(i,'<p class="muted">'+(isImp?"You are the…":"Your secret word is:")+'</p><div class="big" style="color:'+(isImp?"#b3271a":"#14665a")+'">'+(isImp?"IMPOSTOR":esc(pair[0]))+'</div><p class="muted">'+(isImp?"Your clue word is <b>"+esc(pair[1])+"</b> — close, but not the same. Blend in!":"Give a one-word clue later. Don't make it too obvious!")+"</p>",
+  privacyReveal(i,'<p class="muted">'+(isImp?"You are the…":"Your secret word is:")+'</p><div class="big" style="color:'+(isImp?"#b3271a":"#14665a")+'">'+(isImp?"IMPOSTOR":esc(pair[0]))+'</div><p class="muted">'+(isImp?"Your clue word is <b>"+esc(pair[1])+"</b> — same broad category, but a different word. Blend in, and listen for clues yours doesn't fit!":"Give a one-word clue later — a clue only your word fits. Don't make it too obvious!")+"</p>",
    k<playerCount-1?"Hide it — pass on":"Hide it — start clues",function(){reveal(k+1)});
  }
  function clues(){
-  setStage('<h2>One-word clues</h2><p class="muted">In this order, everyone says ONE word connected to their secret word:</p><div class="big">'+order.map(function(i){return esc(name(i))}).join(" → ")+'</div><button class="btn pink" id="discuss" style="width:100%">Start 90s discussion</button>');
+  setStage('<h2>One-word clues</h2><p class="muted">In this order, everyone says ONE word connected to their secret word. Give a clue only your word fits:</p><div class="big">'+order.map(function(i){return esc(name(i))}).join(" → ")+'</div><button class="btn pink" id="discuss" style="width:100%">Start 90s discussion</button>');
   document.getElementById("discuss").onclick=function(){timerWidget(90,vote,"Who is the impostor? Discuss, accuse, defend!")};
  }
  function vote(){
@@ -2627,7 +2636,7 @@ var GAMES=[
  {id:"reaction",title:"Reaction Duel",cat:"Quick-fire",time:"3 min",energy:"Lively",desc:"{Count}-player tournament. Tap your half when it turns green.",how:"{bracket} Tap your half first when it turns green; tap early and you lose. Most final wins takes the crown (+5), runner-up +2.",fn:gameReaction},
  {id:"tug",title:"Tap Tug-of-War",cat:"Quick-fire",time:"1 min",energy:"Lively",desc:"{teamA} vs {teamB} team tapping race. Pull the marker to your side.",how:"Two teams share two giant tap zones. In 15 seconds, tap your zone as fast as you can — every tap pulls the marker. Winning team members +3 each.",fn:gameTug},
  {id:"counting",title:"Counting Chaos",cat:"Quick-fire",time:"3 min",energy:"Silly",desc:"Count to 24 together — with ridiculous rules. Mistake = restart.",how:"Take turns saying the next number, following the app's two chaos rules (skip multiples, clap instead, and so on). Tap Correct after each number. A mistake resets to zero. Reach 24 and everyone gets +3.",fn:gameCounting},
- {id:"impostor",title:"Impostor Word",cat:"Pass-the-phone",time:"5 min",energy:"Sneaky",desc:"Everyone gets the same secret word — except one impostor.",how:"Pass the phone: {others} players see the secret word, the impostor sees a similar-but-different one. Everyone gives a one-word clue, discusses, then votes in secret. Catch the impostor: everyone else +2. Escape: impostor +5.",fn:gameImpostor},
+ {id:"impostor",title:"Impostor Word",cat:"Pass-the-phone",time:"5 min",energy:"Sneaky",desc:"Everyone gets the same secret word — except one impostor.",how:"Pass the phone: {others} players see the secret word, the impostor sees a different word from the same broad category. Everyone gives a one-word clue — a clue only their word fits — then discusses and votes in secret. Catch the impostor: everyone else +2. Escape: impostor +5.",fn:gameImpostor},
  {id:"spy",title:"Location Spy",cat:"Pass-the-phone",time:"6 min",energy:"Sneaky",desc:"Everyone knows the location and their role — except the spy.",how:"Pass the phone to learn the location and your role; the spy learns nothing. Ask each other questions for 4 minutes without giving it away, then vote. Catch the spy: everyone else +2. Escape: spy +5.",fn:gameSpy},
  {id:"mafia",title:"Mafia Lite",cat:"Pass-the-phone",time:"15 min",energy:"Big game",desc:"One mafia, one doctor, one detective, {villagers} villagers. The full night-and-day game, moderated by the app.",how:"Secret roles are dealt by passing the phone. Each night everyone takes a private turn (mafia eliminates, doctor protects, detective investigates). Each day, discuss and vote someone out. Village wins by voting out the mafia; mafia wins by surviving to the final two. Winning side +5.",fn:gameMafia},
  {id:"draw",title:"Draw & Guess",cat:"Pass-the-phone",time:"2 min",energy:"Silly",desc:"One artist, one secret prompt, 60 seconds on the phone canvas.",how:"The artist secretly sees a prompt and draws it on the phone (no words or letters). Everyone else shouts guesses. Guessed in time: guesser +3, artist +3. Artist rotates.",fn:gameDraw},
